@@ -25,7 +25,7 @@
 
 package org.sample;
 
-import org.openjdk.jmh.annotations.GenerateMicroBenchmark;
+import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
@@ -43,17 +43,17 @@ public class MyBenchmark {
         population = DoubleStream.generate(Variance::randInt).limit(POPULATION_SIZE).toArray();
     }
 
-    @GenerateMicroBenchmark
+    @Benchmark
     public double testVarianceImperative() {
         return Variance.varianceImperative(population);
     }
 
-    @GenerateMicroBenchmark
+    @Benchmark
     public double testVarianceStreams() {
         return Variance.varianceStreams(population);
     }
 
-    @GenerateMicroBenchmark
+    @Benchmark
     public double testVarianceForkJoin() {
         return Variance.varianceForkJoin(population);
     }
